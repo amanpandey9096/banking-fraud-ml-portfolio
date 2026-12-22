@@ -36,7 +36,7 @@ def synthetic_transactions(n=8000, seed=SEED):
     return x, rng.binomial(1, probability).astype(int)
 
 
-def run_experiment(n=8000, seed=SEED):
+def fit_experiment(n=8000, seed=SEED):
     x, y = synthetic_transactions(n, seed)
     x_dev, x_test, y_dev, y_test = train_test_split(
         x, y, test_size=.2, stratify=y, random_state=seed)
@@ -52,7 +52,7 @@ def run_experiment(n=8000, seed=SEED):
     scores = model.predict_proba(x_test)[:, 1]
     pred = scores >= threshold
     tn, fp, fn, tp = confusion_matrix(y_test, pred, labels=[0, 1]).ravel()
-    return {
+    metrics = {
         "dataset": "synthetic demonstration; not real banking data",
         "seed": seed, "train_rows": len(y_train), "validation_rows": len(y_val),
         "test_rows": len(y_test), "test_fraud_rate": float(y_test.mean()),
@@ -69,6 +69,12 @@ def run_experiment(n=8000, seed=SEED):
             model.named_steps["logisticregression"].coef_[0].tolist())),
         "limitation": "Synthetic labels follow a known artificial process. Metrics do not establish real-world performance or calibration."
     }
+
+    return model, threshold, metrics
+
+
+def run_experiment(n=8000, seed=SEED):
+    return fit_experiment(n, seed)[2]
 
 
 if __name__ == "__main__":

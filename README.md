@@ -10,7 +10,14 @@ An educational prototype exploring how to identify suspicious transactions and c
 - `ml_results.json`: actual holdout evaluation and coefficient report.
 - `test_fraud_ml_demo.py`: automated checks for reproducibility, data shape and evaluation consistency.
 
-This public portfolio release focuses on the reproducible ML experiment. A dashboard integration is planned but not included in this release.
+- `index.html`: interactive, self-contained dashboard that runs the exact fitted logistic-regression model in your browser.
+- `build_dashboard.py` and `dashboard.template.html`: regenerate the dashboard from the fitted model.
+
+## Try the dashboard
+
+Open `index.html` in your browser (no server or account needed). Try Routine example and Higher-risk example, or enter fictional transaction details, then select Analyze transaction. The dashboard uses the exported scaler, weights, intercept and validation threshold from the reproducible experiment. Inputs stay on your device. Scores are not calibrated probabilities; the review flag is not a real banking decision.
+
+To regenerate, run `python build_dashboard.py` after installing the dependencies.
 
 ## Reproduce
 
@@ -46,7 +53,7 @@ Precision and recall are deliberately reported rather than relying on misleading
 
 1. Evaluate on a licensed, de-identified real-world dataset with a time-based split.
 2. Compare calibrated logistic regression with stronger models and select thresholds based on review costs.
-3. Connect the tested model to the development dashboard and add authentication and privacy controls before any deployment.
+3. Investigate privacy controls and authentication before considering a real deployment.
 
 ## Limitations
 
