@@ -1,0 +1,29 @@
+{
+  "dataset": "synthetic demonstration; not real banking data",
+  "seed": 42,
+  "train_rows": 4800,
+  "validation_rows": 1600,
+  "test_rows": 1600,
+  "test_fraud_rate": 0.0325,
+  "model": "class-weighted logistic regression, standardized features",
+  "threshold_selected_on_validation": 0.725,
+  "test_precision": 0.0962962962962963,
+  "test_recall": 0.25,
+  "test_f1": 0.13903743315508021,
+  "test_roc_auc": 0.7325208706022659,
+  "test_average_precision": 0.11334559617129819,
+  "confusion_matrix": {
+    "true_negative": 1426,
+    "false_positive": 122,
+    "false_negative": 39,
+    "true_positive": 13
+  },
+  "standardized_coefficients": {
+    "log_amount": 0.7131097477945526,
+    "recent_transaction_count": 0.6286534713477756,
+    "new_device": 0.3931583915233846,
+    "distance_from_usual_location": 0.3998357126765935,
+    "account_age_days": -0.37104355490641755
+  },
+  "limitation": "Synthetic labels follow a known artificial process. Metrics do not establish real-world performance or calibration."
+}
