@@ -58,3 +58,22 @@ Precision and recall are deliberately reported rather than relying on misleading
 ## Limitations
 
 Synthetic labels are generated from an artificial probability model; the numbers do not establish real-world accuracy, calibration, fairness or fraud prevention. The demo is for learning only; it must not be used for financial decisions. Work is AI-assisted and intended to be studied, tested and explained by the author.
+
+
+## Regression checks
+
+The dashboard and experiment validation were hardened through AI-assisted
+bug-fix practice: stale scores are cleared when inputs change, rendered metrics
+come from the fitted experiment, split validation rejects one-class subsets,
+and a malformed template cannot overwrite the existing dashboard.
+
+After installing the Python dependencies:
+
+```sh
+python build_dashboard.py
+python -m unittest -v test_fraud_ml_demo test_dashboard_build test_day02
+node --test test_dashboard_regressions.js
+```
+
+The JavaScript test runs the generated scoring script in a small DOM stub;
+it does not replace real browser testing.

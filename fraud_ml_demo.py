@@ -38,10 +38,22 @@ def synthetic_transactions(n=8000, seed=SEED):
 
 def fit_experiment(n=8000, seed=SEED):
     x, y = synthetic_transactions(n, seed)
-    x_dev, x_test, y_dev, y_test = train_test_split(
-        x, y, test_size=.2, stratify=y, random_state=seed)
-    x_train, x_val, y_train, y_val = train_test_split(
-        x_dev, y_dev, test_size=.25, stratify=y_dev, random_state=seed)
+    try:
+        x_dev, x_test, y_dev, y_test = train_test_split(
+            x, y, test_size=.2, stratify=y, random_state=seed)
+        x_train, x_val, y_train, y_val = train_test_split(
+            x_dev, y_dev, test_size=.25, stratify=y_dev, random_state=seed)
+    except ValueError as exc:
+        raise ValueError(
+            "Cannot create stratified splits with both classes; increase n."
+        ) from exc
+
+    for name, labels in (("training", y_train), ("validation", y_val),
+                         ("test", y_test)):
+        if np.unique(labels).size != 2:
+            raise ValueError(
+                f"The {name} split must contain both classes; increase n."
+            )
     model = make_pipeline(StandardScaler(), LogisticRegression(
         class_weight="balanced", max_iter=1000, random_state=seed))
     model.fit(x_train, y_train)
